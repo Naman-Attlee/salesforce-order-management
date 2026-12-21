@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Order Management Channel</masterLabel>
+    <isExposed>true</isExposed>
+    <description>Coordinates product additions and order lock state between Available Products and Order Summary LWCs.</description>
+    <lightningMessageFields>
+        <fieldName>action</fieldName>
+        <description>Event type: ADD_PRODUCT, ORDER_LOCKED, or ORDER_READY</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>orderId</fieldName>
+        <description>Target Order record Id</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>pricebookEntryId</fieldName>
+        <description>PricebookEntry Id of the product being added</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>isLocked</fieldName>
+        <description>Whether the order is locked from further edits</description>
+    </lightningMessageFields>
+</LightningMessageChannel>
