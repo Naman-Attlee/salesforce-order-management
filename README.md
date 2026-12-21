@@ -68,10 +68,10 @@ force-app/main/default/
 ├── permissionsets/
 │   └── Order_External_API_Access.permissionset-meta.xml
 ├── flexipages/
-│ ├── Order_Record_Page.flexipage-meta.xml
-│ └── Order_Manager_Page.flexipage-meta.xml
+│   ├── Order_Record_Page.flexipage-meta.xml
+│   └── Order_Manager_Page.flexipage-meta.xml
 └── tabs/
- └── Order_Manager.tab-meta.xml
+    └── Order_Manager.tab-meta.xml
 scripts/
 └── apex/
     └── seedData.apex
@@ -93,14 +93,14 @@ scripts/
 ---
 
 ## Design Choices
- 
+
 - **Layered Apex (controller -> service -> selector):** keeps SOQL and business rules in testable classes; the controller only maps errors for the UI.
 - **Lightning Message Service between the components:** they stay decoupled, so the same pair works on a record page or an App Page.
 - **Totals calculated in the LWC with integer cents:** the brief asks for client-side subtotals, and cents avoid floating-point drift.
 - **Callout before DML:** the external API is called before any DML, and the Order is activated only after a 2xx response. The Order Id is sent as the `Idempotency-Key`.
- 
+
 ---
- 
+
 ## External API Contract
 
 **Endpoint:** `POST callout:Order_External_API/orders`  
@@ -164,25 +164,25 @@ sf org assign permset --name Order_External_API_Access
 3. Confirm the External Credential **`Order_External_API_Auth`** has its Principal mapped to the **`Order_External_API_Access`** Permission Set.
 
 ### 4. Open the Order Manager
- 
+
 **Option A: App Page with the Order Id as a URL parameter**
- 
+
 The included `Order_Manager_Page` (App Page) and `Order_Manager` tab accept an Order Id in the URL. After deploying and assigning the permission set (step 2), open:
- 
+
 ```text
 https://<your-org-domain>.lightning.force.com/lightning/n/Order_Manager?c__orderId=<18-char Order Id>
 ```
- 
+
 If the tab is not visible, add **Order Manager** to an app via **Setup -> App Manager -> Edit -> Navigation Items**, or set it to **Default On** in your profile's Custom Tab Settings.
- 
+
 **Option B: Order Record Page**
- 
+
 1. Open **Setup -> Lightning App Builder**, open the included `Order_Record_Page`.
 2. Click **Activate** and assign it as the Org Default for the **Order** object.
 3. Open any **Draft Order** (with active products in the Standard Pricebook) to begin adding items.
- 
+
 ---
- 
+
 ### 5. Seed Sample Data (Optional)
 
 To quickly test catalog pagination and the Order Summary in a fresh org without creating records manually, run the included anonymous Apex script:
