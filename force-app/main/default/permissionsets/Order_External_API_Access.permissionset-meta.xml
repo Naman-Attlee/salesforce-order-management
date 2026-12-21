@@ -16,4 +16,8 @@
         <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+ <tabSettings>
+<tab>Order_Manager</tab>
+<visibility>Visible</visibility>
+</tabSettings>
 </PermissionSet>
