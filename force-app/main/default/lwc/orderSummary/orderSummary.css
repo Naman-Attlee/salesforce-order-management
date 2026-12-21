@@ -1,0 +1,11 @@
+.order-table-container {
+    min-height: 150px;
+    max-height: 320px;
+    border: 1px solid var(--lwc-colorBorder, #dddbda);
+    border-radius: 0.25rem;
+    overflow-y: auto;
+}
+
+.total-divider {
+    border-top: 2px solid var(--lwc-colorBorder, #dddbda);
+}

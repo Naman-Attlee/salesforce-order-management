@@ -1,0 +1,126 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="standard:orders">
+        <div slot="actions" class="slds-grid slds-grid_vertical-align-center slds-gutters_xx-small">
+            <template lwc:if={orderStatus}>
+                <div class="slds-col">
+                    <lightning-badge label={orderStatus} icon-name={statusIcon}></lightning-badge>
+                </div>
+            </template>
+            <template lwc:if={showSendButton}>
+                <div class="slds-col">
+                    <lightning-button
+                        label="Send Order"
+                        variant="brand"
+                        icon-name="utility:send"
+                        onclick={handleSendOrder}
+                        disabled={isSendDisabled}
+                    ></lightning-button>
+                </div>
+            </template>
+        </div>
+
+        <div class="slds-p-horizontal_small slds-p-bottom_small slds-is-relative">
+            <template lwc:if={isBusy}>
+                <lightning-spinner alternative-text="Updating order..." size="medium"></lightning-spinner>
+            </template>
+
+            <template lwc:if={showMissingOrderId}>
+                <div class="slds-illustration slds-illustration_small slds-p-around_large slds-text-align_center">
+                    <p class="slds-text-heading_small slds-m-bottom_x-small">No Order Selected</p>
+                    <p class="slds-text-body_regular slds-text-color_weak">
+                        Open this component on an Order record page or pass an Order Id using the
+                        <code>?c__orderId=</code> URL parameter.
+                    </p>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <template lwc:if={errorMessage}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2>{errorMessage}</h2>
+                    </div>
+                </template>
+
+                <template lwc:if={isLocked}>
+                    <div class="slds-notify slds-notify_alert slds-m-bottom_small" role="status">
+                        <h2>This order has been sent and activated. No further modifications are allowed.</h2>
+                    </div>
+                </template>
+
+                <template lwc:if={usesNonStandardPricebook}>
+                    <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="alert">
+                        <h2>
+                            This order uses a non-standard Pricebook. Products from the Standard Pricebook cannot be added.
+                        </h2>
+                    </div>
+                </template>
+
+                <template lwc:if={hasItems}>
+                    <div class="order-table-container">
+                        <lightning-datatable
+                            key-field="orderItemId"
+                            data={orderItems}
+                            columns={columns}
+                            hide-checkbox-column
+                            onrowaction={handleRowAction}
+                        ></lightning-datatable>
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <template lwc:if={showEmptyOrder}>
+                        <div class="slds-box slds-theme_shade slds-text-align_center slds-p-around_large">
+                            <p class="slds-text-body_regular slds-text-color_weak">
+                                No products have been added to this order yet. Use the Available Products panel to add items.
+                            </p>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- Client-Side Calculated Order Totals -->
+                <div class="summary-box slds-box slds-theme_shade slds-m-top_medium">
+                    <div class="slds-text-title_caps slds-m-bottom_x-small slds-text-color_weak">
+                        Subtotals by Product Family
+                    </div>
+
+                    <template lwc:if={hasFamilySubtotals}>
+                        <ul class="slds-has-dividers_bottom-space">
+                            <template for:each={familySubtotals} for:item="entry">
+                                <li key={entry.family} class="slds-item slds-p-vertical_xx-small">
+                                    <div class="slds-grid slds-grid_align-spread">
+                                        <span class="slds-text-body_regular">{entry.family}</span>
+                                        <span class="slds-text-body_regular slds-text-title_bold">
+                                            <lightning-formatted-number
+                                                value={entry.subtotal}
+                                                format-style="currency"
+                                                currency-code={currencyIsoCode}
+                                            ></lightning-formatted-number>
+                                        </span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+
+                    <template lwc:else>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">
+                            No product families to summarize.
+                        </p>
+                    </template>
+
+                    <div class="slds-grid slds-grid_align-spread slds-p-top_small slds-m-top_small total-divider">
+                        <span class="slds-text-heading_small">Total Order Price</span>
+                        <span class="slds-text-heading_small">
+                            <lightning-formatted-number
+                                value={totalOrderPrice}
+                                format-style="currency"
+                                currency-code={currencyIsoCode}
+                            ></lightning-formatted-number>
+                        </span>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
