@@ -1,0 +1,75 @@
+<template>
+    <lightning-card title="Available Products" icon-name="standard:product">
+        <div slot="actions" class="slds-grid slds-grid_vertical-align-center slds-gutters_xx-small">
+            <template lwc:if={isOrderLocked}>
+                <div class="slds-col">
+                    <lightning-badge label="Order Locked" icon-name="utility:lock"></lightning-badge>
+                </div>
+            </template>
+            <div class="slds-col">
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh available products"
+                    title="Refresh available products"
+                    onclick={handleRefresh}
+                    disabled={isInitialLoading}
+                ></lightning-button-icon>
+            </div>
+        </div>
+
+        <div class="slds-p-horizontal_small slds-p-bottom_small">
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <template lwc:if={showNoOrderNotice}>
+                <div class="slds-notify slds-notify_alert slds-m-bottom_small" role="status">
+                    <h2>No Order Id detected. Open this page from an Order record or pass ?c__orderId in the URL to add products.</h2>
+                </div>
+            </template>
+
+            <div class="table-container slds-is-relative">
+                <template lwc:if={isInitialLoading}>
+                    <lightning-spinner alternative-text="Loading products..." size="medium"></lightning-spinner>
+                </template>
+
+                <template lwc:if={hasProducts}>
+                    <lightning-datatable
+                        key-field="pricebookEntryId"
+                        data={products}
+                        columns={columns}
+                        hide-checkbox-column
+                        enable-infinite-loading={hasMore}
+                        load-more-offset="20"
+                        is-loading={isLoadingMore}
+                        onloadmore={handleLoadMore}
+                        onrowaction={handleRowAction}
+                    ></lightning-datatable>
+                </template>
+
+                <template lwc:if={showEmptyState}>
+                    <div class="slds-illustration slds-illustration_small slds-p-around_large slds-text-align_center">
+                        <p class="slds-text-body_regular slds-text-color_weak">
+                            No active products found in the Standard Pricebook.
+                        </p>
+                    </div>
+                </template>
+            </div>
+
+            <div class="slds-grid slds-grid_align-spread slds-m-top_x-small slds-text-body_small slds-text-color_weak">
+                <span>Showing {loadedCount} product(s)</span>
+                <template lwc:if={hasMore}>
+                    <span>Scroll down to load more</span>
+                </template>
+                <template lwc:else>
+                    <template lwc:if={hasProducts}>
+                        <span>All available products loaded</span>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

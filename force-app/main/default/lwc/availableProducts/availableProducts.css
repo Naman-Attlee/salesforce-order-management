@@ -1,0 +1,6 @@
+.table-container {
+    height: 460px;
+    border: 1px solid var(--lwc-colorBorder, #dddbda);
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
