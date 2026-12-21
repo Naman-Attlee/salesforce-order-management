@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
-<flexiPage>Order_Manager_Page</flexiPage>
-<label>Order Manager</label>
-<motif>Custom53: Bell</motif>
+    <flexiPage>Order_Manager_Page</flexiPage>
+    <label>Order Manager</label>
+    <motif>Custom53: Bell</motif>
 </CustomTab>
